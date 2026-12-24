@@ -3,7 +3,7 @@
 Your **TP-Link Tapo C200 (hardware v1)** does nothing after power-on – no sound, no app connection,
 **only the IR LEDs glow** – and a reset does not help? It is very likely not dead: the boot loader found a broken
 firmware and started a **hidden recovery mode**. This guide shows how to **see** that (UART console) and how to
-**reflash the official firmware** through the unpopulated Ethernet header **J33** – no special programmer,
+**reflash the official firmware** through the hidden Ethernet connector **J33 "ETH"** – no special programmer,
 no chip desoldering. My own camera was fixed exactly this way and runs normally again.
 
 > ☕ **Saved your camera? Support the project:** [ko-fi.com/honza26255](https://ko-fi.com/honza26255) ☕ – thank you!
@@ -38,6 +38,15 @@ short, do not tear the motor connectors. **Do not power it from anything except 
 | **TP11** – GND | pin 6 – GND | GND |
 | TP8 – VCC | **do not connect** | **do not connect** |
 
+The pads are labelled right on the board – the silkscreen **TX / RX / GND / VCC** belongs to **TP9 / TP10 / TP11 / TP8**:
+
+![UART pads TP9–TP11 with silkscreen labels](docs/uart-pads.jpg)
+*(On my board the "Motor H" connector next to the labels got torn off – it is not needed for the repair.)*
+
+![UART wires soldered to TP9, TP10, TP11](docs/uart-soldered.jpg)
+*Thin wires soldered to TP9 (red), TP10 (white) and TP11 (brown); the camera is powered through its original
+cable in J32 "PWR".*
+
 **Raspberry Pi set-up** (Raspberry Pi OS):
 ```bash
 # enable the UART on GPIO14/15 and free it from the Linux console
@@ -65,14 +74,24 @@ recovery below is the way. You do not need the prompt for the fix.
 ## Step 2 – hidden Ethernet on J33 + recovery web page
 ![Ethernet wiring](docs/ethernet.png)
 
-1. Find the unpopulated header **J33 "ETH"** on the main board (4 pads: TX+ TX− RX+ RX−; check the silkscreen
-   on **your** board).
-2. Cut a UTP patch cable, keep the RJ45 plug on the other end. Solder the **orange pair** to TX+/TX− and the
-   **green pair** to RX+/RX−. Keep the pairs twisted up to the board.
+1. Find **J33 "ETH"** on the main board – a small white **4-pin connector** (Ethernet TX+ TX− RX+ RX−), there is
+   no RJ45 socket on the camera.
+2. Solder 4 short wires to the J33 pins and join them to the **orange pair** and the **green pair** of a cut UTP
+   patch cable (keep the RJ45 plug on the other end). Keep the wires short and the pairs twisted.
+
+![Wires soldered to J33 and joined to the UTP cable](docs/ethernet-soldered.jpg)
+
 3. Plug the RJ45 **directly into the laptop** – **not** into your router/switch (the camera runs its own DHCP server).
 4. Set the laptop network card to **manual IP 192.168.0.2**, mask **255.255.255.0**, no gateway. Turn Wi-Fi off.
+   A **USB-Ethernet adapter** works fine (I used one, link 100 Mbit). Even if the laptop gets some address
+   automatically, set the manual one – the recovery page is only reachable from 192.168.0.x.
 5. Power the camera (it goes to recovery mode again) and open **http://192.168.0.10** in the browser.
 6. Upload the firmware `.bin` file and wait. **Do not unplug anything** until the camera reboots.
+
+   ![Recovery page uploading the firmware](docs/recovery-page.jpg)
+
+   The page is in Chinese: 软件升级 = *software upgrade*, 正在升级… 18% = *upgrading… 18 %*,
+   请勿拔掉电源 = *do not unplug the power*. (模块版本 1.1.0 = version of the recovery module.)
 7. The camera starts normally (start-up sound) → reset it and add it again in the Tapo app.
 
 > No link LED on the laptop? Swap the two pairs, or the two wires within a pair. Most laptops have auto-MDIX.
@@ -92,7 +111,7 @@ recovery below is the way. You do not need the prompt for the fix.
 ## Troubleshooting
 * **Only garbage on the console** – wrong baud rate (use 57600) or TX/RX swapped.
 * **Nothing on the console** – check GND; on the Pi the serial login console must be off and the UART enabled.
-* **No page at 192.168.0.10** – no link: check the pairs on J33; laptop IP must be 192.168.0.x; try another browser
+* **No page at 192.168.0.10** – no link: check the wires on J33 and the two pairs; laptop IP must be 192.168.0.x; try another browser
   or a private window.
 * **Upload "failed"** – try again (it worked for me the second time); make sure it is the C200 **v1** image.
 * **Hardware v2/v3 and newer** use different chips – this guide is only verified on **v1**.
