@@ -43,9 +43,9 @@ The pads are labelled right on the board – the silkscreen **TX / RX / GND / VC
 ![UART pads TP9–TP11 with silkscreen labels](docs/uart-pads.jpg)
 *(On my board the "Motor H" connector next to the labels got torn off – it is not needed for the repair.)*
 
-![UART wires soldered to TP9, TP10, TP11](docs/uart-soldered.jpg)
-*Thin wires soldered to TP9 (red), TP10 (white) and TP11 (brown); the camera is powered through its original
-cable in J32 "PWR".*
+![Where to solder – UART pads and J33](docs/board-wiring.png)
+*Where to solder: thin wires to TP9, TP10, TP11 and to the 4 pins of J33; the camera stays powered through its
+original cable in J32 "PWR".*
 
 **Raspberry Pi set-up** (Raspberry Pi OS):
 ```bash
@@ -78,8 +78,6 @@ recovery below is the way. You do not need the prompt for the fix.
    no RJ45 socket on the camera.
 2. Solder 4 short wires to the J33 pins and join them to the **orange pair** and the **green pair** of a cut UTP
    patch cable (keep the RJ45 plug on the other end). Keep the wires short and the pairs twisted.
-
-![Wires soldered to J33 and joined to the UTP cable](docs/ethernet-soldered.jpg)
 
 3. Plug the RJ45 **directly into the laptop** – **not** into your router/switch (the camera runs its own DHCP server).
 4. Set the laptop network card to **manual IP 192.168.0.2**, mask **255.255.255.0**, no gateway. Turn Wi-Fi off.
