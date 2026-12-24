@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="250" viewBox="0 0 1180 250" font-family="DejaVu Sans, Arial">
+<rect width="1180" height="250" fill="#fff"/>
+<text x="590" y="36" text-anchor="middle" font-size="22" font-weight="bold">What happens inside a "bricked" C200 (only the IR LEDs light up)</text>
+<g font-size="14" text-anchor="middle">
+<rect x="20" y="70" width="210" height="110" rx="10" fill="#e3f2fd" stroke="#37474f" stroke-width="2"/><text x="125" y="105" font-weight="bold">Power on</text><text x="125" y="130">U-Boot 2014</text><text x="125" y="152">(rlxboot)</text>
+<rect x="255" y="70" width="210" height="110" rx="10" fill="#ffebee" stroke="#37474f" stroke-width="2"/><text x="360" y="100" font-weight="bold">Firmware check</text><text x="360" y="125">kernel + romfs</text><text x="360" y="150" fill="#c62828">… failed!</text>
+<rect x="490" y="70" width="210" height="110" rx="10" fill="#fff3e0" stroke="#37474f" stroke-width="2"/><text x="595" y="100" font-weight="bold">Recovery mode</text><text x="595" y="125">DHCP + HTTP server</text><text x="595" y="150">192.168.0.10 on J33</text>
+<rect x="725" y="70" width="210" height="110" rx="10" fill="#e8f5e9" stroke="#37474f" stroke-width="2"/><text x="830" y="100" font-weight="bold">Upload firmware</text><text x="830" y="125">official 1.1.16 .bin</text><text x="830" y="150">from the browser</text>
+<rect x="960" y="70" width="200" height="110" rx="10" fill="#e8f5e9" stroke="#37474f" stroke-width="2"/><text x="1060" y="100" font-weight="bold">Camera boots</text><text x="1060" y="125">pair again in</text><text x="1060" y="150">the Tapo app</text>
+</g>
+<g fill="#455a64"><polygon points="252,125 232,115 232,135"/><polygon points="487,125 467,115 467,135"/><polygon points="722,125 702,115 702,135"/><polygon points="957,125 937,115 937,135"/></g>
+<text x="590" y="225" text-anchor="middle" font-size="14" fill="#555">Without the UART log you cannot see any of this – from the outside the camera just looks dead.</text>
+</svg>

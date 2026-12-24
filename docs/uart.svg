@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="470" viewBox="0 0 1180 470" font-family="DejaVu Sans, Arial">
+<rect width="1180" height="470" fill="#fff"/>
+<text x="590" y="38" text-anchor="middle" font-size="24" font-weight="bold">Step 1 – UART console: Tapo C200 v1 → Raspberry Pi (or USB-UART 3.3 V)</text>
+<rect x="40" y="80" width="330" height="270" rx="12" fill="#e3f2fd" stroke="#37474f" stroke-width="2.5"/>
+<text x="205" y="112" text-anchor="middle" font-weight="bold" font-size="20">Tapo C200 v1 main board</text>
+<text x="205" y="134" text-anchor="middle" font-size="13" fill="#555">Realtek RTS3903 · test pads</text>
+<g font-size="16">
+<circle cx="370" cy="170" r="7" fill="#263238"/><text x="355" y="175" text-anchor="end">TP8 – VCC 3.3 V</text>
+<circle cx="370" cy="210" r="7" fill="#263238"/><text x="355" y="215" text-anchor="end">TP9 – TX (camera sends)</text>
+<circle cx="370" cy="250" r="7" fill="#263238"/><text x="355" y="255" text-anchor="end">TP10 – RX (camera receives)</text>
+<circle cx="370" cy="290" r="7" fill="#263238"/><text x="355" y="295" text-anchor="end">TP11 – GND</text>
+</g>
+<text x="390" y="165" font-size="13" fill="#c62828">✗ do NOT connect</text>
+<rect x="780" y="80" width="360" height="270" rx="12" fill="#e8f5e9" stroke="#37474f" stroke-width="2.5"/>
+<text x="960" y="112" text-anchor="middle" font-weight="bold" font-size="20">Raspberry Pi GPIO header</text>
+<text x="960" y="134" text-anchor="middle" font-size="13" fill="#555">/dev/ttyAMA0 · 57600 8N1</text>
+<g font-size="16">
+<circle cx="780" cy="210" r="7" fill="#263238"/><text x="795" y="215">pin 10 – GPIO15 (RXD)</text>
+<circle cx="780" cy="250" r="7" fill="#263238"/><text x="795" y="255">pin 8 – GPIO14 (TXD)</text>
+<circle cx="780" cy="290" r="7" fill="#263238"/><text x="795" y="295">pin 6 – GND</text>
+</g>
+<polyline points="370,210 575,210 575,210 780,210" fill="none" stroke="#1565c0" stroke-width="4"/>
+<polyline points="370,250 780,250" fill="none" stroke="#6a1b9a" stroke-width="4"/>
+<polyline points="370,290 780,290" fill="none" stroke="#000" stroke-width="4"/>
+<text x="575" y="202" text-anchor="middle" font-size="13" fill="#1565c0">TX → RX</text>
+<text x="575" y="242" text-anchor="middle" font-size="13" fill="#6a1b9a">RX ← TX</text>
+<text x="575" y="282" text-anchor="middle" font-size="13">GND – GND</text>
+<text x="30" y="390" font-size="15" fill="#2e7d32">Baud rate is 57600 (not 115200). Camera powered from its own USB adapter – only 3 wires to the Pi.</text>
+<text x="30" y="414" font-size="15" fill="#555">Any 3.3 V USB-UART adapter (CP2102, CH340, FT232 set to 3.3 V) works the same: TP9 → RXD, TP10 → TXD, TP11 → GND.</text>
+<text x="30" y="438" font-size="15" fill="#c62828">Never use a 5 V adapter and never connect TP8 (VCC) – it can destroy the SoC.</text>
+</svg>
