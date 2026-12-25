@@ -120,7 +120,7 @@ recovery below is the way. You do not need the prompt for the fix.
 * **You do this at your own risk.** Not affiliated with TP-Link. "Tapo" and "TP-Link" are trademarks of their
   owner, used only to describe compatibility.
 
-## More projects by ZetorX
+## More projects by OLAF
 
 * [bosch-oven-dbus-esphome](https://github.com/HonzaZerak/bosch-oven-dbus-esphome) – Bosch Serie 8 oven without Home Connect – BSH D-Bus 2 decoded
 * [samsung-washer-ww90ta-esphome](https://github.com/HonzaZerak/samsung-washer-ww90ta-esphome) – Samsung WW90TA washer – panel line sniffer
@@ -133,10 +133,11 @@ recovery below is the way. You do not need the prompt for the fix.
 * [wattrouter-eco-usb-reader](https://github.com/HonzaZerak/wattrouter-eco-usb-reader) – WATTrouter ECO – USB read-only reader
 * [electricity-meter-dlms-esphome](https://github.com/HonzaZerak/electricity-meter-dlms-esphome) – Smart electricity meter EG.D (DLMS RS485, RJ-12)
 * [solax-ev-charger-solar-home-assistant](https://github.com/HonzaZerak/solax-ev-charger-solar-home-assistant) – SolaX X3-HAC EV charger – smart solar & off-peak charging (blueprints)
+* [home-assistant-voice-pe-custom-wake-word](https://github.com/HonzaZerak/home-assistant-voice-pe-custom-wake-word) – Voice PE – train your own wake word (Home Assistant add-on)
 
 ## Author
 
-**ZetorX** – ☕ [ko-fi.com/honza26255](https://ko-fi.com/honza26255)
+**OLAF** – ☕ [ko-fi.com/honza26255](https://ko-fi.com/honza26255)
 
 ## License
 
